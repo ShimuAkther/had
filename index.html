@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payooo</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Login Screen -->
+  <div class="login-wrapper" id="loginScreen">
+    <!-- Top Arch & Vector Logo -->
+    <div class="logo-arch">
+      <div class="logo-arch-inner">
+        <svg width="68" height="60" viewBox="0 0 80 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Three ascending bars inside the checkmark -->
+          <path d="M18 33L24 30V41L18 37V33Z" fill="#0d6efd"/>
+          <path d="M28 28L34 25V46L28 42V28Z" fill="#0d6efd"/>
+          <path d="M38 23L44 20V38L38 43V23Z" fill="#0d6efd"/>
+          <!-- Swish Checkmark -->
+          <path d="M13 38L33 56L74 10L34 45L13 38Z" fill="#0d6efd"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Main Form Card -->
+    <div class="login-card">
+      <div class="form-group">
+        <label for="mobileNumber">Mobile Number</label>
+        <input
+          type="tel"
+          id="mobileNumber"
+          name="mobile_number"
+          placeholder="Enter your number"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="pin">4 Digit Pin</label>
+        <input
+          type="password"
+          id="pin"
+          name="pin"
+          placeholder="Enter 4 Digit Pin"
+          maxlength="4"
+        >
+      </div>
+
+      <button type="button" class="btn-login" id="loginBtn">Login</button>
+      <div class="errorLogin" id="errorLogin" hidden>wrong info</div>
+    </div>
+  </div>
+
+  <!-- Dashboard Screen (Initially Hidden) -->
+  <div class="dashboard-wrapper" id="dashboardScreen" hidden>
+    <!-- Top Header -->
+    <div class="top-header">
+      <div class="balance-area">
+        <svg width="42" height="38" viewBox="0 0 80 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 33L24 30V41L18 37V33Z" fill="#0d6efd"/>
+          <path d="M28 28L34 25V46L28 42V28Z" fill="#0d6efd"/>
+          <path d="M38 23L44 20V38L38 43V23Z" fill="#0d6efd"/>
+          <path d="M13 38L33 56L74 10L34 45L13 38Z" fill="#0d6efd"/>
+        </svg>
+        <div>
+          <h4 class="balance-amount">$<span id="currentBalance">45000</span></h4>
+          <p class="balance-label">Available Balance</p>
+        </div>
+      </div>
+
+      <button type="button" class="btn-logout" id="logoutBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        <span>Log Out</span>
+      </button>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Welcome Text -->
+    <div class="welcome-section">
+      <h3>🔥 Welcome to Payooo!</h3>
+      <p>Enjoy easy and convenient financial services with us. Cashout charge is low and</p>
+    </div>
+
+    <!-- Action Options: Add Money & Cashout -->
+    <div class="action-grid">
+      <div class="action-card" id="addMoneyOption">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="6" width="16" height="12" rx="2.5" fill="#F59E0B"/>
+          <path d="M16 10H20V14H16C14.8954 14 14 13.1046 14 12C14 10.8954 14.8954 10 16 10Z" fill="#D97706"/>
+          <circle cx="6" cy="17" r="4" fill="#10B981"/>
+          <path d="M6 15.2V18.8M4.2 17H7.8" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span>Add Money</span>
+      </div>
+
+      <div class="action-card" id="cashoutOption">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="8" r="4" fill="#F59E0B"/>
+          <text x="12" y="10" text-anchor="middle" fill="#FFFFFF" font-size="6" font-weight="bold">$</text>
+          <path d="M5 15C7 13.5 10 13.5 13 14.5L18 13C19 12.7 20 13.5 19.5 14.5L15 18.5C13.5 19.5 11.5 19.5 9.5 18.5L5 16.5V15Z" fill="#16A34A"/>
+        </svg>
+        <span>Cashout</span>
+      </div>
+    </div>
+    <!-- Cashout Box -->
+    <div class="cashout-box" id="cashoutSection" hidden>
+      <h4 class="cashout-title">Cashout</h4>
+
+      <div class="form-group">
+        <label for="cashoutAmount">Cashout Amount</label>
+        <input
+          type="number"
+          id="cashoutAmount"
+          placeholder="Enter amount to withdraw"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="cashoutPin">4 Digit Pin</label>
+        <input
+          type="password"
+          id="cashoutPin"
+          placeholder="Enter 4 Digit Pin"
+          maxlength="4"
+        >
+      </div>
+
+      <button type="button" class="btn-cashout" id="cashoutBtn">Cashout Now</button>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
